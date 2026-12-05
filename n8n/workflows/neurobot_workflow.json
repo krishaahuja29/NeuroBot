@@ -1,0 +1,94 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "neurobot-decision",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2a6bf94b-d1e8-41fc-90ce-57a801aa4e96",
+      "name": "Webhook",
+      "webhookId": "1dc74bc0-8199-4aa2-9924-412c738d8a4e"
+    },
+    {
+      "parameters": {
+        "agentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "U5Mrt9QqAG0DQFBG",
+          "cachedResultName": "NeuroBot Decision Agent"
+        },
+        "message": "=You are receiving a live prediction from the NeuroBot EEG ML model.\n\nCurrent prediction: {{$json.body.prediction}}\nCurrent confidence: {{$json.body.confidence}}\n\nPrevious prediction: {{$json.body.previous_prediction}}\nPrevious confidence: {{$json.body.previous_confidence}}\n\nEvaluate the current prediction according to the NeuroBot Movement Decision skill.\n\nReturn:\nprediction\ndecision\ncommand\nreason",
+        "advanced": {}
+      },
+      "type": "n8n-nodes-base.messageAnAgent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        -32
+      ],
+      "id": "16e7c1f9-8775-48ad-8150-d873fb8680e5",
+      "name": "Message an Agent"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.parse($json.text) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        672,
+        0
+      ],
+      "id": "ff7464e5-0657-4564-90b5-763b128dd0ab",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Message an Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message an Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "af491d19-df32-42f7-bfce-27812735939b",
+  "meta": {
+    "instanceId": "8b2cbe304794bf9fe6c93b49c15f0f5da0b119dced01895b09bfdfb49cd2464b"
+  },
+  "nodeGroups": [],
+  "id": "22O9i39m9rN1Vuy2",
+  "tags": []
+}

@@ -11,7 +11,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 
 DATASET_ROOT = PROJECT_ROOT / "NeuroBot_Dataset"
 
-OUTPUT_DIR = PROJECT_ROOT / "processed_data_8_30"
+OUTPUT_DIR = PROJECT_ROOT / "processed_data"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
 

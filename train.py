@@ -384,7 +384,7 @@ best_epoch = 0
 
 epochs_without_improvement = 0
 
-checkpoint_path = MODEL_DIR / "best_model_balanced.pth"
+checkpoint_path = MODEL_DIR / "best_model.pth"
 
 
 print("\n" + "=" * 70)

@@ -1,0 +1,8 @@
+{
+  "prediction": "REST",
+  "confidence": 0.9818817973136902,
+  "decision": "WAIT",
+  "command": "NONE",
+  "reason": "REST indicates no movement intention.",
+  "timestamp": 1796323062.588897
+}

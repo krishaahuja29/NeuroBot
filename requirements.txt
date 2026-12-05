@@ -1,0 +1,9 @@
+﻿numpy
+pandas
+scipy
+mne
+scikit-learn
+matplotlib
+h5py
+requests
+torch

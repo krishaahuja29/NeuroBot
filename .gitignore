@@ -1,0 +1,66 @@
+﻿# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.zip
+
+# EEG datasets
+NeuroBot_Dataset/
+processed_data/
+processed_data_8_30/
+processed_data_backup_6064/
+
+# Node dependencies
+node_modules/
+frontend/node_modules/
+
+# Model experiment backups
+models/*backup*.pth
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Root-level redundant Node package files
+/package.json
+/package-lock.json
+
+# Experimental model checkpoints
+models/best_model_8_30.pth
+models/best_model_balanced.pth
+models/best_model_lr_optimized.pth
+models/best_model_regularized.pth
+
+# Inspection and debugging scripts
+/check_annotation_boundaries.py
+/check_dataset_consistency.py
+/inspect_annotations.py
+/inspect_edf_details.py
+/inspect_eeg.py
+/inspect_matlab.py
+/inspect_original_dataset.py
+/inspect_processed_distribution.py
+/inspect_signal.py
+
+# Experimental training scripts
+/train_8_30.py
+/train_extended.py
+/train_lr_optimized.py
+/train_regularization.py
+/split_dataset_8_30.py
+
+# Old inference backups
+/inference_FINAL_BACKUP.py
+/inference_old.py
